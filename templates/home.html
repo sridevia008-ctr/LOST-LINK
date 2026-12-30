@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy"><span class="eyebrow"><span class="pulse"></span> ONE CAMPUS. ONE COMMUNITY.</span>
+    <h1>Lost something?<br><span>Let's bring it back.</span></h1>
+    <p class="hero-lead">A smarter, simpler way for students, faculty and staff to reconnect with the belongings that matter.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="{{ url_for('new_item',item_type='lost') }}">＋ Report a Lost Item</a><a class="btn btn-outline" href="{{ url_for('new_item',item_type='found') }}">＋ Report a Found Item</a></div>
+    <div class="trust-line"><span>✓</span> College community · <span>✓</span> Easy reporting · <span>✓</span> Secure claims</div>
+  </div>
+</section>
+<section class="stats-grid">
+  <div class="stat-card"><span class="stat-icon blue">⌕</span><div><strong>{{ stats.lost }}</strong><small>Active lost reports</small></div></div>
+  <div class="stat-card"><span class="stat-icon cyan">✓</span><div><strong>{{ stats.found }}</strong><small>Found items listed</small></div></div>
+  <div class="stat-card"><span class="stat-icon green">↗</span><div><strong>{{ stats.returned }}</strong><small>Items returned</small></div></div>
+</section>
+<section class="section-block"><div class="section-heading"><div><span class="eyebrow">HOW IT WORKS</span><h2>Reunite in three simple steps</h2></div><a class="text-link" href="{{ url_for('browse_items') }}">Explore listings →</a></div>
+  <div class="steps-grid"><article class="step-card"><span class="step-number">01</span><div class="step-icon">✎</div><h3>Report it</h3><p>Share a few details about the item you lost or found on campus.</p></article><article class="step-card"><span class="step-number">02</span><div class="step-icon">⌕</div><h3>Find a match</h3><p>Browse listings and get smart suggestions based on item details.</p></article><article class="step-card"><span class="step-number">03</span><div class="step-icon">♡</div><h3>Make it home</h3><p>Submit a claim and coordinate a safe return after verification.</p></article></div>
+</section>
+<section class="section-block recent-block"><div class="section-heading"><div><span class="eyebrow">CAMPUS COMMUNITY</span><h2>Recently reported items</h2></div><a class="text-link" href="{{ url_for('browse_items') }}">View all items →</a></div>
+{% if recent %}<div class="item-grid">{% for item in recent %}<a class="item-card" href="{{ url_for('item_detail',item_id=item.id) }}"><div class="item-thumb">{% if item.image %}<img src="{{ url_for('static',filename='uploads/'+item.image) }}" alt="Photo of {{ item.name }}">{% else %}<span>▧</span>{% endif %}<b class="type-tag {{ item.item_type }}">{{ item.item_type }}</b></div><div class="item-card-body"><span class="category-label">{{ item.category }}</span><h3>{{ item.name }}</h3><p>⌖ {{ item.location }}</p><small>Reported by {{ item.reporter }}</small></div></a>{% endfor %}</div>{% else %}<div class="empty-state">No reports yet. Be the first to help your campus community!</div>{% endif %}
+</section>
+<section class="bottom-cta"><div><span class="eyebrow">A LITTLE HELP GOES A LONG WAY</span><h2>Be the reason something gets found.</h2><p>Join your campus community on LOST LINK.</p></div><a class="btn btn-white" href="{{ url_for('register') }}">Get started →</a></section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}{{ 'Create account' if mode=='register' else 'Login' }}{% endblock %}
+{% block content %}<section class="auth-layout"><div class="auth-aside"><span class="eyebrow">WELCOME TO YOUR CAMPUS COMMUNITY</span><h1>{{ 'A little connection can bring it home.' if mode=='register' else 'Good to have you back.' }}</h1><p>LOST LINK makes it easier to report, discover and return belongings across your college.</p><div class="auth-decoration">L<span>↗</span></div></div>
+<div class="form-card auth-card"><span class="eyebrow">{{ 'GET STARTED' if mode=='register' else 'YOUR CAMPUS ACCOUNT' }}</span><h2>{{ 'Create your account' if mode=='register' else 'Sign in to LOST LINK' }}</h2><p class="muted">{{ 'Register with your college community details.' if mode=='register' else 'Enter your registered email and password.' }}</p>
+<form method="post" class="stack-form"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+{% if mode=='register' %}<label>Full name<input name="name" required minlength="2" maxlength="80" placeholder="Your full name"></label>{% endif %}
+<label>Email address<input type="email" name="email" required placeholder="you@college.edu"></label>
+<label>Password<input type="password" name="password" required minlength="8" placeholder="At least 8 characters"></label>
+{% if mode=='register' %}<label>College role<select name="role" required><option value="">Select your role</option><option>Student</option><option>Faculty</option><option>Staff</option></select></label>{% endif %}
+<button class="btn btn-primary btn-full">{{ 'Create account' if mode=='register' else 'Login securely' }} →</button></form>
+<p class="auth-switch">{% if mode=='register' %}Already registered? <a href="{{ url_for('login') }}">Login</a>{% else %}New to LOST LINK? <a href="{{ url_for('register') }}">Create an account</a>{% endif %}</p></div></section>{% endblock %}
